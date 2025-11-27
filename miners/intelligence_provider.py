@@ -5,6 +5,7 @@ from typing import Dict, Tuple
 
 import bittensor as bt
 
+from analysis.financial_data_fetcher import FinancialDataFetcher
 from config.config import appConfig as config
 from miners.api_manager import APIManager
 from neurons.protocol import AnalysisType, IntelligenceResponse
@@ -17,6 +18,11 @@ class CompanyIntelligenceProvider:
         self.api_manager = api_manager
         self.cache = {}  # Simple in-memory cache
         self.cache_ttl = config.CACHE_TTL
+        
+        # Initialize financial data fetcher with fallback support
+        self.financial_fetcher = FinancialDataFetcher(
+            alpha_vantage_key=config.ALPHA_VANTAGE_API_KEY if hasattr(config, 'ALPHA_VANTAGE_API_KEY') else None
+        )
 
     async def get_intelligence(self, ticker: str, analysis_type: AnalysisType, additional_params: dict) -> IntelligenceResponse:
         try:

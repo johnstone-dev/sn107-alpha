@@ -240,15 +240,28 @@ The validator automatically loads environment-specific settings:
 ### Option 1: Direct Python Execution
 
 ```bash
-# Run validator only
-python validators/validator.py \
+# Run validator only (recommended)
+python -m validators.validator \
   --wallet.name validator_wallet \
   --wallet.hotkey validator_hotkey \
   --netuid 107 \
   --logging.debug
 
-# Run with HTTP server
-python validators/server.py \
+# Run with HTTP server (recommended)
+python -m validators.server \
+  --wallet.name validator_wallet \
+  --wallet.hotkey validator_hotkey \
+  --netuid 107 \
+  --logging.debug
+
+python -m miners.miner \
+  --wallet.name miner_wallet \
+  --wallet.hotkey miner_hotkey \
+  --netuid 107 \
+  --logging.debug
+
+# Alternative: using PYTHONPATH if running directly
+PYTHONPATH=. python validators/validator.py \
   --wallet.name validator_wallet \
   --wallet.hotkey validator_hotkey \
   --netuid 107 \

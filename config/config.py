@@ -13,6 +13,10 @@ class Config:
     # External API Configuration
     CRYPTO_HOLDINGS_BASE_URL: str = os.getenv('CRYPTO_HOLDINGS_URL', 'https://api.example.com')
     CRYPTO_HOLDINGS_API_KEY: str = os.getenv('CRYPTO_HOLDINGS_API_KEY', '')
+    
+    # Optional: Financial Data API Keys (for fallback sources)
+    ALPHA_VANTAGE_API_KEY: str = os.getenv('ALPHA_VANTAGE_API_KEY', '')
+    FINNHUB_API_KEY: str = os.getenv('FINNHUB_API_KEY', '')
 
     # API Endpoints
     COMPANIES_ENDPOINT: str = os.getenv('COMPANIES_ENDPOINT', '/validator/companies')
